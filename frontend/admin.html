@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ModernShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>ModernShop Admin</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="admin.html" class="active">Admin</a></li>
+                <li class="auth-links">
+                    <a href="profile.html" id="profile-link" style="display: none;">Profile</a>
+                    <button id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-page">
+        <div class="container">
+            <h1>Admin Dashboard</h1>
+            
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="showTab('products')">Manage Products</button>
+                <button class="tab-btn" onclick="showTab('orders')">View Orders</button>
+            </div>
+
+            <div class="admin-content">
+                <div id="products-tab" class="tab-content active">
+                    <div class="admin-section">
+                        <h3>Add New Product</h3>
+                        <form id="add-product-form" onsubmit="addProduct(event)">
+                            <div class="form-row">
+                                <input type="text" id="product-name" placeholder="Product Name" required>
+                                <input type="number" id="product-price" placeholder="Price" step="0.01" required>
+                            </div>
+                            <div class="form-row">
+                                <select id="product-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Clothing">Clothing</option>
+                                    <option value="Accessories">Accessories</option>
+                                </select>
+                                <input type="number" id="product-stock" placeholder="Stock Quantity" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="url" id="product-image" placeholder="Image URL" required>
+                            </div>
+                            <div class="form-row">
+                                <textarea id="product-description" placeholder="Product Description" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <label>
+                                    <input type="checkbox" id="product-featured"> Featured Product
+                                </label>
+                            </div>
+                            <button type="submit" class="admin-btn">Add Product</button>
+                        </form>
+                    </div>
+
+                    <div class="admin-section">
+                        <h3>Existing Products</h3>
+                        <div id="admin-products-list">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="orders-tab" class="tab-content">
+                    <div class="admin-section">
+                        <h3>Recent Orders</h3>
+                        <div id="admin-orders-list">
+                            <!-- Orders will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ModernShop</h3>
+                    <p>Your premium destination for quality products</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ModernShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

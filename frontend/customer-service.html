@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Service - ModernShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>ModernShop</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="auth-links">
+                    <a href="login.html" id="login-link">Login</a>
+                    <a href="profile.html" id="profile-link" style="display: none;">Profile</a>
+                    <button id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="customer-service-page">
+        <div class="container">
+            <h1>🎧 Customer Service</h1>
+            
+            <div class="service-content">
+                <div class="service-section">
+                    <h2>💬 Get Help</h2>
+                    <div class="help-options">
+                        <div class="help-option">
+                            <div class="help-icon">💬</div>
+                            <h3>Live Chat</h3>
+                            <p>Available 24/7 for instant support</p>
+                            <button class="help-btn">Start Chat</button>
+                        </div>
+                        
+                        <div class="help-option">
+                            <div class="help-icon">📞</div>
+                            <h3>Phone Support</h3>
+                            <p>Mon-Fri 9AM-6PM EST</p>
+                            <button class="help-btn">Call Now</button>
+                        </div>
+                        
+                        <div class="help-option">
+                            <div class="help-icon">📧</div>
+                            <h3>Email Support</h3>
+                            <p>Response within 24 hours</p>
+                            <button class="help-btn">Send Email</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-section">
+                    <h2>❓ Frequently Asked Questions</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <h4>How do I track my order?</h4>
+                            <p>You'll receive a tracking number via email once your order ships. Use it on our tracking page or the carrier's website.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h4>What is your return policy?</h4>
+                            <p>We offer 30-day returns on most items. Items must be unused and in original packaging.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h4>How long does shipping take?</h4>
+                            <p>Standard shipping: 5-7 days, Express: 2-3 days, Overnight: Next business day.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h4>Do you offer price matching?</h4>
+                            <p>Yes! We match prices from major competitors. Contact us with the competitor's price.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h4>How do I cancel my order?</h4>
+                            <p>Contact us within 2 hours of placing your order for cancellation. After that, you can return the item.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-section">
+                    <h2>🔄 Returns & Exchanges</h2>
+                    <div class="returns-info">
+                        <div class="return-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Request Return</h4>
+                                <p>Contact us or use our online return form within 30 days</p>
+                            </div>
+                        </div>
+                        
+                        <div class="return-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Get Return Label</h4>
+                                <p>We'll email you a prepaid return shipping label</p>
+                            </div>
+                        </div>
+                        
+                        <div class="return-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Ship Item Back</h4>
+                                <p>Package item securely and drop off at any carrier location</p>
+                            </div>
+                        </div>
+                        
+                        <div class="return-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Get Refund</h4>
+                                <p>Refund processed within 3-5 business days after we receive item</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-section">
+                    <h2>🛡️ Order Issues</h2>
+                    <div class="issue-types">
+                        <div class="issue-type">
+                            <h4>📦 Wrong Item Received</h4>
+                            <p>We'll send the correct item and provide a return label for the wrong item at no cost.</p>
+                        </div>
+                        
+                        <div class="issue-type">
+                            <h4>💔 Damaged Item</h4>
+                            <p>Take photos and contact us immediately. We'll replace or refund damaged items.</p>
+                        </div>
+                        
+                        <div class="issue-type">
+                            <h4>📭 Missing Package</h4>
+                            <p>If tracking shows delivered but you didn't receive it, we'll investigate and resolve.</p>
+                        </div>
+                        
+                        <div class="issue-type">
+                            <h4>⏰ Late Delivery</h4>
+                            <p>Contact us if your order is significantly delayed. We may offer compensation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ModernShop</h3>
+                    <p>Your premium destination for quality products</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📞 Phone: +1 (555) 123-4567</li>
+                        <li>📧 Email: info@modernshop.com</li>
+                        <li>📍 Address: 123 Shopping St, NY 10001</li>
+                        <li>🕰️ Hours: Mon-Fri 9AM-6PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ModernShop. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.querySelectorAll('.help-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.parentElement.querySelector('h3').textContent;
+                showToast(`${type} support will be available soon!`, 'success');
+            });
+        });
+    </script>
+</body>
+</html>

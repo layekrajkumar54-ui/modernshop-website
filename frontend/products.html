@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - ModernShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="20" cy="20" r="18" fill="url(#logoGradient)" stroke="#fff" stroke-width="2"/>
+                    <path d="M12 15h16l-2 10H14l-2-10z" fill="#fff" opacity="0.9"/>
+                    <circle cx="16" cy="30" r="2" fill="#fff"/>
+                    <circle cx="24" cy="30" r="2" fill="#fff"/>
+                    <path d="M10 12l2 3h2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                <h2>ModernShop</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li class="auth-links">
+                    <a href="login.html" id="login-link">Login</a>
+                    <a href="profile.html" id="profile-link" style="display: none;">Profile</a>
+                    <button id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="products-page">
+        <div class="container">
+            <h1>Our Products</h1>
+            
+            <div class="filters">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="Search products...">
+                    <button onclick="searchProducts()">Search</button>
+                </div>
+                
+                <div class="filter-options">
+                    <select id="category-filter" onchange="filterProducts()">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">📱 Electronics</option>
+                        <option value="Clothing">👕 Clothing</option>
+                        <option value="Accessories">👟 Accessories</option>
+                        <option value="Books">📚 Books</option>
+                        <option value="Home & Kitchen">🏠 Home & Kitchen</option>
+                        <option value="Beauty">💄 Beauty</option>
+                        <option value="Sports & Fitness">🏋️ Sports & Fitness</option>
+                        <option value="Arts & Crafts">🎨 Arts & Crafts</option>
+                        <option value="Automotive">🚗 Automotive</option>
+                        <option value="Toys & Games">🧸 Toys & Games</option>
+                        <option value="Jewelry">💍 Jewelry</option>
+                        <option value="Home & Garden">🌱 Home & Garden</option>
+                        <option value="Home & Bedroom">🛏️ Home & Bedroom</option>
+                    </select>
+                    
+                    <div class="price-filter">
+                        <input type="number" id="min-price" placeholder="Min Price" onchange="filterProducts()">
+                        <input type="number" id="max-price" placeholder="Max Price" onchange="filterProducts()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-sections">
+                <section class="category-section">
+                    <h2>📱 Electronics</h2>
+                    <div class="products-grid" id="electronics-grid">
+                        <!-- Electronics products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>👕 Clothing</h2>
+                    <div class="products-grid" id="clothing-grid">
+                        <!-- Clothing products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>👟 Accessories</h2>
+                    <div class="products-grid" id="accessories-grid">
+                        <!-- Accessories products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>📚 Books</h2>
+                    <div class="products-grid" id="books-grid">
+                        <!-- Books products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>🏠 Home & Kitchen</h2>
+                    <div class="products-grid" id="home-grid">
+                        <!-- Home & Kitchen products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>💄 Beauty</h2>
+                    <div class="products-grid" id="beauty-grid">
+                        <!-- Beauty products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>🏋️ Sports & Fitness</h2>
+                    <div class="products-grid" id="sports-grid">
+                        <!-- Sports & Fitness products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>🎨 Arts & Crafts</h2>
+                    <div class="products-grid" id="arts-grid">
+                        <!-- Arts & Crafts products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>🚗 Automotive</h2>
+                    <div class="products-grid" id="automotive-grid">
+                        <!-- Automotive products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>🧸 Toys & Games</h2>
+                    <div class="products-grid" id="toys-grid">
+                        <!-- Toys & Games products will be loaded here -->
+                    </div>
+                </section>
+
+                <section class="category-section">
+                    <h2>💍 Jewelry</h2>
+                    <div class="products-grid" id="jewelry-grid">
+                        <!-- Jewelry products will be loaded here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ModernShop</h3>
+                    <p>Your premium destination for quality products</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>📞 Phone: +1 (555) 123-4567</li>
+                        <li>📧 Email: info@modernshop.com</li>
+                        <li>📍 Address: 123 Shopping St, NY 10001</li>
+                        <li>🕰️ Hours: Mon-Fri 9AM-6PM</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="customer-service.html">Customer Service</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                        <li><a href="customer-service.html">Returns & Exchanges</a></li>
+                        <li><a href="customer-service.html">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ModernShop. All rights reserved.</p>
+                <p class="founder-info">Founder & CEO of ModernShop - <strong>Mr. Rajkumar Layek</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/sample-products.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/products.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

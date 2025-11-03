@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ModernShop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="logo-icon" viewBox="0 0 40 40" width="40" height="40">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="20" cy="20" r="18" fill="url(#logoGradient)" stroke="#fff" stroke-width="2"/>
+                    <path d="M12 15h16l-2 10H14l-2-10z" fill="#fff" opacity="0.9"/>
+                    <circle cx="16" cy="30" r="2" fill="#fff"/>
+                    <circle cx="24" cy="30" r="2" fill="#fff"/>
+                    <path d="M10 12l2 3h2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                </svg>
+                <h2>ModernShop</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                <li class="auth-links">
+                    <a href="login.html" id="login-link">Login</a>
+                    <a href="profile.html" id="profile-link" style="display: none;">Profile</a>
+                    <button id="logout-btn" style="display: none;">Logout</button>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="checkout-page">
+        <div class="container">
+            <h1>Checkout</h1>
+            
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <form onsubmit="processOrder(event)">
+                        <div class="form-section">
+                            <h3>Shipping Information</h3>
+                            <div class="form-row">
+                                <input type="text" id="fullName" placeholder="Full Name" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="address" placeholder="Address" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="city" placeholder="City" required>
+                                <input type="text" id="postalCode" placeholder="Postal Code" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="country" placeholder="Country" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>💳 Payment Method</h3>
+                            <div class="payment-methods">
+                                <div class="payment-method" onclick="selectPayment('credit-card')">
+                                    <input type="radio" name="payment" value="credit-card" id="credit-card" checked>
+                                    <label for="credit-card">
+                                        <div class="payment-icon">💳</div>
+                                        <div class="payment-info">
+                                            <h4>Credit/Debit Card</h4>
+                                            <p>Visa, Mastercard, American Express</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-method" onclick="selectPayment('paypal')">
+                                    <input type="radio" name="payment" value="paypal" id="paypal">
+                                    <label for="paypal">
+                                        <div class="payment-icon">🔵</div>
+                                        <div class="payment-info">
+                                            <h4>PayPal</h4>
+                                            <p>Pay with your PayPal account</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-method" onclick="selectPayment('apple-pay')">
+                                    <input type="radio" name="payment" value="apple-pay" id="apple-pay">
+                                    <label for="apple-pay">
+                                        <div class="payment-icon">🍎</div>
+                                        <div class="payment-info">
+                                            <h4>Apple Pay</h4>
+                                            <p>Touch ID or Face ID</p>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div class="payment-method" onclick="selectPayment('google-pay')">
+                                    <input type="radio" name="payment" value="google-pay" id="google-pay">
+                                    <label for="google-pay">
+                                        <div class="payment-icon">🌈</div>
+                                        <div class="payment-info">
+                                            <h4>Google Pay</h4>
+                                            <p>Fast and secure payments</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="payment-details" id="payment-details">
+                                <div class="card-form" id="card-form">
+                                    <div class="form-row">
+                                        <input type="text" id="card-number" placeholder="Card Number" maxlength="19">
+                                    </div>
+                                    <div class="form-row">
+                                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5">
+                                        <input type="text" id="cvv" placeholder="CVV" maxlength="4">
+                                    </div>
+                                    <div class="form-row">
+                                        <input type="text" id="card-name" placeholder="Name on Card">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>📜 Terms & Conditions</h3>
+                            <div class="terms-section">
+                                <div class="terms-content">
+                                    <h4>Payment Information</h4>
+                                    <ul>
+                                        <li>🔒 All payments are processed securely using SSL encryption</li>
+                                        <li>💳 We accept all major credit cards and digital wallets</li>
+                                        <li>⚙️ Payment is processed immediately upon order confirmation</li>
+                                        <li>📧 You will receive an email confirmation after successful payment</li>
+                                    </ul>
+                                    
+                                    <h4>Order Terms</h4>
+                                    <ul>
+                                        <li>🚚 Orders are processed within 1-2 business days</li>
+                                        <li>🔄 30-day return policy on most items</li>
+                                        <li>📦 Free shipping on orders over $50</li>
+                                        <li>📞 Customer support available 24/7</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="terms-agreement">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="terms-agree" required>
+                                        <span class="checkmark"></span>
+                                        I agree to the <a href="#" onclick="showTerms()">Terms & Conditions</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="place-order-btn">
+                            🛒 Complete Purchase
+                        </button>
+                    </form>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="order-items" id="order-items">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    <div class="summary-totals">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span>$9.99</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="checkout-total">$9.99</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ModernShop</h3>
+                    <p>Your premium destination for quality products</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ModernShop. All rights reserved.</p>
+                <p class="founder-info">Founder & CEO of ModernShop - <strong>Mr. Rajkumar Layek</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/app.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
